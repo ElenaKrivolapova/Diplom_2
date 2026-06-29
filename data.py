@@ -30,3 +30,9 @@ WRONG_LOGIN = {
     'email': 'wrong@mail.ru',
     'password': 'wrong_password'
 }
+
+USER_ALREADY_EXISTS_MESSAGE = 'User already exists'
+REQUIRED_FIELDS_MESSAGE = 'Email, password and name are required fields'
+WRONG_LOGIN_MESSAGE = 'email or password are incorrect'
+UNAUTHORIZED_MESSAGE = 'You should be authorised'
+NO_INGREDIENTS_MESSAGE = 'Ingredient ids must be provided'

@@ -1,7 +1,7 @@
 import allure
 
-from data import WRONG_LOGIN
-from user import login_user
+from data import WRONG_LOGIN, WRONG_LOGIN_MESSAGE
+from user import UserMethods
 
 
 class TestLoginUser:
@@ -9,7 +9,7 @@ class TestLoginUser:
     @allure.title('Логин существующего пользователя')
     def test_login_existing_user(self, authorized_user):
         user_data, _ = authorized_user
-        response = login_user(user_data)
+        response = UserMethods.login_user(user_data)
 
         assert response.status_code == 200
         assert response.json()['success'] is True
@@ -19,8 +19,8 @@ class TestLoginUser:
     @allure.title('Логин с неверным логином и паролем')
     def test_login_with_wrong_email_and_password(self):
 
-        response = login_user(WRONG_LOGIN)
+        response = UserMethods.login_user(WRONG_LOGIN)
 
         assert response.status_code == 401
         assert response.json()['success'] is False
-        assert response.json()['message'] == 'email or password are incorrect'
+        assert response.json()['message'] == WRONG_LOGIN_MESSAGE

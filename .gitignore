@@ -5,4 +5,5 @@ htmlcov/
 .coverage
 .idea/
 .vscode/
+allure-results/
 allure_results/

@@ -1,8 +1,8 @@
 import pytest
 import random
 
-from user import create_user, delete_user
-from order import get_ingredients
+from user import UserMethods 
+from order import OrderMethods
 
 @pytest.fixture
 def user_data():
@@ -16,16 +16,24 @@ def user_data():
     }
 
 @pytest.fixture
+def created_user(user_data):
+    response = UserMethods.create_user(user_data)
+    token = response.json()['accessToken']
+    yield response
+
+    UserMethods.delete_user(token)
+
+@pytest.fixture
 def authorized_user(user_data):
-    response = create_user(user_data)
+    response = UserMethods.create_user(user_data)
     token = response.json()['accessToken']
     yield user_data, token
 
-    delete_user(token)
+    UserMethods.delete_user(token)
 
 @pytest.fixture
 def ingredients():
-    response = get_ingredients()
+    response = OrderMethods.get_ingredients()
     ingredients = response.json()['data']
 
     return [
